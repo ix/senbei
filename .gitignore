@@ -1,0 +1,13 @@
+.build-cache
+.cache
+.direnv/
+.ghcid
+*.dylib
+*.dyn_hi
+*.dyn_o
+*.hi
+*.o
+*.swp
+dist*
+dist/
+.DS_Store
