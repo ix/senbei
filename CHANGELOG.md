@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+As this project is a Haskell Cabal project, it follows the [Package Versioning Policy](https://pvp.haskell.org/).
+
+## [1.0.0] - 2026-11-24
+
+### Added
+
+- Initial release.
