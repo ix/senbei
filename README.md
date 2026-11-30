@@ -11,4 +11,5 @@ Users of libraries such as Aeson will find its interface familiar.
 
 ## Contributing
 
-PRs are expected to update changelog.md and the version number.
+PRs are expected to update CHANGELOG.md and the version number where appropriate.
+A `flake.nix` is provided featuring a devShell for development.
