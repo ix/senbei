@@ -15,7 +15,7 @@
 
         packages.default = self.packages.${system}.${packageName};
 
-        devShells.default = pkgs.haskellPackages.shellFor {
+        devShells.default = pkgs.haskell.packages.ghc984.shellFor {
           packages = ps: [ self.packages.${system}.${packageName} ];
           nativeBuildInputs = with pkgs; [
             haskellPackages.haskell-language-server
