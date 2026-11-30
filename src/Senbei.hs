@@ -237,7 +237,7 @@ toSetCookie MkCookieSettings {..} name value = do
     first InvalidValue $ mkRestrictedText @CookieOctetDict (toCookieValue value)
 
   let expiry = case cookieExpiry of
-        MaxAge d -> Just $ mconcat ["Max-Age=", T.show d]
+        MaxAge d -> Just $ mconcat ["Max-Age=", T.pack $ show d]
         Expires t ->
           Just
             $ mconcat ["Expires=", T.pack $ formatTime defaultTimeLocale cookieTimeFormat t]
