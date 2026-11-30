@@ -11,3 +11,5 @@
 dist*
 dist/
 .DS_Store
+*.prof
+*.svg
