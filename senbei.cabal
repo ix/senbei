@@ -1,6 +1,6 @@
 cabal-version: 3.8
 name: senbei
-version: 1.0.0
+version: 1.0.1
 build-type: Simple
 extra-source-files: README.md
 category: Web
@@ -21,6 +21,9 @@ common ghc-flags
 
 common extensions
   default-extensions:
+    DataKinds
+    DerivingStrategies
+    LambdaCase
     PatternSynonyms
     RecordWildCards
     StrictData
@@ -29,7 +32,7 @@ common extensions
 
 library
   import: ghc-flags, extensions
-  default-language: GHC2024
+  default-language: GHC2021
   hs-source-dirs: src
 
   exposed-modules:
@@ -43,7 +46,7 @@ library
 
 test-suite test
     import: ghc-flags, extensions
-    default-language: GHC2024
+    default-language: GHC2021
     main-is: test/tests.hs
     build-depends:
       , base
