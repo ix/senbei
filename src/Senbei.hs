@@ -130,6 +130,9 @@ data Expiry = Expires UTCTime | MaxAge Integer | Session
 
 -- | Construct the MaxAge variant of Expiry via a type level natural number,
 -- which is guaranteed to be non-negative.
+--
+-- >>> maxAge @1000
+-- MaxAge 1000
 maxAge :: forall n. KnownNat n => Expiry
 maxAge = MaxAge $ natVal $ Proxy @n
 
