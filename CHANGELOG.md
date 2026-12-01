@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 As this project is a Haskell Cabal project, it follows the [Package Versioning Policy](https://pvp.haskell.org/).
 
+## [1.0.3] - 2026-12-01
+
+### Added
+
+- Added `maxAge` which allows the safe construction of the `MaxAge` variant of `Expiry` via
+a type-level natural number.
+
 ## [1.0.2] - 2026-11-30
 
 ### Changed

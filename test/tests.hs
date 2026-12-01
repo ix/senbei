@@ -226,3 +226,14 @@ main = hspec $ do
     it "has a smart constructor for Max-Age which fails on a negative value" $ do
       mkMaxAge 1000 `shouldSatisfy` isRight
       mkMaxAge (-1000) `shouldBe` Left (NegativeMaxAge (-1000))
+
+    it "has a smart constructor for Max-Age which takes a type level natural number" $ do
+      maxAge @1000 `shouldSatisfy` \case
+        Expires _ -> False
+        Session -> False
+        _ -> True
+      simpleSetCookie
+        (defaultCookieSettings {cookieExpiry = maxAge @1000})
+        "expirycookie"
+        ("soon" :: Text)
+        `shouldBe` Right "expirycookie=soon; Max-Age=1000; HttpOnly; SameSite=Lax; Secure"

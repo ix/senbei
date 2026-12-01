@@ -1,3 +1,4 @@
+{-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 -- |
@@ -17,6 +18,7 @@ module Senbei
   , DictFor
   , ExpiryError (..)
   , Expiry (Expires, Session)
+  , maxAge
   , mkMaxAge
   , HasCookie (..)
   , NonEmptyRestrictedText
@@ -126,7 +128,13 @@ data ExpiryError = NegativeMaxAge Integer
 data Expiry = Expires UTCTime | MaxAge Integer | Session
   deriving (Eq, Show)
 
--- | Max-Age must be >= 0, so this smart constructor is used to construct it.
+-- | Construct the MaxAge variant of Expiry via a type level natural number,
+-- which is guaranteed to be non-negative.
+maxAge :: forall n. KnownNat n => Expiry
+maxAge = MaxAge $ natVal $ Proxy @n
+
+-- | Construct the MaxAge variant of Expiry via a runtime-checked Integer value.
+-- MaxAge must be >= 0, so this can fail.
 mkMaxAge :: Integer -> Either ExpiryError Expiry
 mkMaxAge delta
   | delta < 0 = Left $ NegativeMaxAge delta
