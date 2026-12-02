@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 As this project is a Haskell Cabal project, it follows the [Package Versioning Policy](https://pvp.haskell.org/).
 
+## [1.0.4] - 2026-12-02
+
+## Changed
+
+- The base upper bound has been relaxed to < 5 as it was blocking builds with GHC 9.10.3.
+
 ## [1.0.3] - 2026-12-01
 
 ### Added
